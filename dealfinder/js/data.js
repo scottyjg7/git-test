@@ -208,110 +208,8 @@ const FMR_LOOKUP_URL = "https://www.huduser.gov/portal/datasets/fmr.html";
 
 /* ---------------- Helpers ---------------- */
 
-function dfRand(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-function dfPick(arr) {
-  return arr[dfRand(0, arr.length - 1)];
-}
 function dfUid() {
   return "dl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 9);
-}
-function dfDaysAgoISO(days) {
-  const d = new Date();
-  d.setDate(d.getDate() - days);
-  return d.toISOString();
-}
-function dfDaysFromNowISO(days) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  return d.toISOString();
-}
-
-const STREET_NAMES = [
-  "Maple", "Oak", "Cedar", "Pine", "Elm", "Palm", "Sunset", "Highland", "Magnolia", "Live Oak",
-  "Riverside", "Lakeview", "Orange Blossom", "Bayshore", "Coral", "Willow", "Hickory", "Grove", "Sherman", "Union",
-];
-const STREET_TYPES = ["St", "Ave", "Dr", "Ln", "Ct", "Rd", "Way", "Blvd"];
-
-function weightedSourceType() {
-  const table = [
-    ["Tax Deed Sale", 32],
-    ["Sheriff Sale", 24],
-    ["Gov/HUD Auction", 18],
-    ["Short Sale", 14],
-    ["MLS Deep Discount", 12],
-  ];
-  const total = table.reduce((s, [, w]) => s + w, 0);
-  let r = dfRand(1, total);
-  for (const [t, w] of table) {
-    if (r <= w) return t;
-    r -= w;
-  }
-  return "Tax Deed Sale";
-}
-
-function weightedStatus() {
-  const table = [
-    ["Watching", 38],
-    ["Researching Title", 20],
-    ["Bid Submitted", 14],
-    ["Won", 8],
-    ["Closed", 10],
-    ["Lost", 10],
-  ];
-  const total = table.reduce((s, [, w]) => s + w, 0);
-  let r = dfRand(1, total);
-  for (const [s, w] of table) {
-    if (r <= w) return s;
-    r -= w;
-  }
-  return "Watching";
-}
-
-function makeDeal(market) {
-  const status = weightedStatus();
-  const isClosedOut = status === "Closed" || status === "Lost" || status === "Won";
-  const price = Math.random() < 0.62 ? dfRand(2500, 30000) : dfRand(30001, 50000);
-  const beds = dfRand(1, 2) === 1 ? dfRand(2, 3) : 3;
-  const sqft = dfRand(700, 1700);
-  const arv = Math.round(price * (dfRand(180, 340) / 100) / 500) * 500;
-  const rent = dfRand(market.rentRange[0], market.rentRange[1]);
-  const source = weightedSourceType();
-  const createdDaysAgo = dfRand(0, 60);
-
-  const auctionDate = isClosedOut ? null : dfDaysFromNowISO(dfRand(2, 45));
-
-  return {
-    id: dfUid(),
-    address: `${dfRand(100, 9899)} ${dfPick(STREET_NAMES)} ${dfPick(STREET_TYPES)}`,
-    city: market.city,
-    county: market.county,
-    state: market.state,
-    marketCode: market.code,
-    source,
-    status,
-    price,
-    beds,
-    sqft,
-    arv,
-    estRent: rent,
-    auctionDate,
-    link: "",
-    notes: "",
-    createdAt: dfDaysAgoISO(createdDaysAgo),
-  };
-}
-
-function generateSeedDeals() {
-  const deals = [];
-  MARKETS.forEach((market) => {
-    const count = dfRand(5, 9);
-    for (let i = 0; i < count; i++) {
-      deals.push(makeDeal(market));
-    }
-  });
-  return deals;
 }
 
 const DealStore = {
@@ -324,15 +222,13 @@ const DealStore = {
   },
   ensureSeeded() {
     if (!localStorage.getItem(DF_SEED_FLAG_KEY)) {
-      this.saveDeals(generateSeedDeals());
+      this.saveDeals([]);
       localStorage.setItem(DF_SEED_FLAG_KEY, "1");
     }
   },
-  resetDemoData() {
-    const deals = generateSeedDeals();
-    this.saveDeals(deals);
-    localStorage.setItem(DF_SEED_FLAG_KEY, "1");
-    return deals;
+  clearAllDeals() {
+    this.saveDeals([]);
+    return [];
   },
   addDeal(deal) {
     const deals = this.getDeals();

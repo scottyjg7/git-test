@@ -449,7 +449,10 @@
     $("#leads-count").textContent = `${rows.length} lead${rows.length === 1 ? "" : "s"}`;
 
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No leads match these filters.</div></td></tr>`;
+      const msg = leads.length
+        ? "No leads match these filters."
+        : "No leads yet. Click “+ New Lead” to add your first one.";
+      tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">${msg}</div></td></tr>`;
       return;
     }
 
@@ -679,14 +682,14 @@
     });
   }
 
-  /* ---------------- Reset demo data ---------------- */
+  /* ---------------- Clear all data ---------------- */
 
   function initReset() {
     $("#btn-reset").addEventListener("click", () => {
-      if (confirm("Reset all CRM data and regenerate sample leads across your licensed states?")) {
-        leads = CrmStore.resetDemoData();
+      if (confirm("Clear all leads from this CRM? This cannot be undone.")) {
+        leads = CrmStore.clearAllLeads();
         refreshAll();
-        showToast("Demo data reset");
+        showToast("All leads cleared");
       }
     });
   }

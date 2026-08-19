@@ -339,7 +339,10 @@
 
     const tbody = $("#deals-tbody");
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">No deals match these filters.</div></td></tr>`;
+      const msg = deals.length
+        ? "No deals match these filters."
+        : "No deals tracked yet. Click “+ Track Deal” to add your first one.";
+      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">${msg}</div></td></tr>`;
       return;
     }
 
@@ -594,10 +597,10 @@
 
   function initReset() {
     $("#btn-reset").addEventListener("click", () => {
-      if (confirm("Reset all tracked deals and regenerate sample data across your target markets?")) {
-        deals = DealStore.resetDemoData();
+      if (confirm("Clear all tracked deals? This cannot be undone.")) {
+        deals = DealStore.clearAllDeals();
         refreshAll();
-        showToast("Demo data reset");
+        showToast("All deals cleared");
       }
     });
   }
