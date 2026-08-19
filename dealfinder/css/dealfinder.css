@@ -1,0 +1,285 @@
+/* ============================================================
+   Deal Finder — additional styles layered on top of
+   crm/css/command-center.css (shared dark theme + primitives)
+   ============================================================ */
+
+.price-band {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.price-band.prime {
+  background: rgba(51, 224, 138, 0.16);
+  color: var(--good);
+}
+.price-band.extended {
+  background: rgba(255, 181, 71, 0.14);
+  color: var(--warn);
+}
+
+.badge-tax-deed-sale { background: rgba(79, 141, 255, 0.14); color: #7fb0ff; }
+.badge-sheriff-sale { background: rgba(167, 139, 250, 0.14); color: #c3aefc; }
+.badge-gov-hud-auction { background: rgba(35, 224, 201, 0.16); color: var(--accent); }
+.badge-short-sale { background: rgba(255, 181, 71, 0.14); color: var(--warn); }
+.badge-mls-deep-discount { background: rgba(255, 93, 122, 0.14); color: var(--danger); }
+
+.badge-watching { background: rgba(79, 141, 255, 0.14); color: #7fb0ff; }
+.badge-researching-title { background: rgba(167, 139, 250, 0.14); color: #c3aefc; }
+.badge-bid-submitted { background: rgba(255, 181, 71, 0.14); color: var(--warn); }
+.badge-won { background: rgba(35, 224, 201, 0.16); color: var(--accent); }
+.badge-closed { background: rgba(51, 224, 138, 0.16); color: var(--good); }
+.badge-lost { background: rgba(255, 93, 122, 0.14); color: var(--danger); }
+
+/* ---------------- Resource directory ---------------- */
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.resource-card {
+  background: var(--bg-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.resource-card .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.resource-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+}
+
+.resource-card .region-tag {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.resource-card ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resource-card a.res-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  font-size: 0.8rem;
+  color: var(--text-mid);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.resource-card a.res-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.resource-card a.res-link .arrow {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.resource-card p.desc {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+/* ---------------- Financing partner cards ---------------- */
+
+.finance-section {
+  margin-bottom: 8px;
+}
+
+.finance-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.finance-section-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.finance-section-head span {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.lender-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.lender-card {
+  background: var(--bg-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lender-card .lname {
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--text-hi);
+}
+
+.lender-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.lender-card .btn {
+  align-self: flex-start;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+}
+
+/* ---------------- Deal scoring calculator ---------------- */
+
+.calc-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.calc-tile {
+  background: var(--bg-2);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.calc-tile .l {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.calc-tile .v {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.calc-tile .v.good { color: var(--good); }
+.calc-tile .v.warn { color: var(--warn); }
+
+.fmr-note {
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fmr-note a {
+  color: var(--accent);
+}
+
+/* ---------------- Region filter chips ---------------- */
+
+.region-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.region-chip {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--panel-border);
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.region-chip.active {
+  background: var(--accent-soft);
+  border-color: rgba(35, 224, 201, 0.35);
+  color: var(--accent);
+}
+
+/* ---------------- Price range slider ---------------- */
+
+.range-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range-field input[type="range"] {
+  accent-color: var(--accent);
+  flex: 1;
+}
+
+.range-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.85rem;
+  min-width: 60px;
+  text-align: right;
+}
+
+.disclaimer-bar {
+  background: rgba(255, 181, 71, 0.08);
+  border: 1px solid rgba(255, 181, 71, 0.25);
+  color: #ffcf8a;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
